@@ -80,6 +80,7 @@ vicious.register(
 )
 
 -- Bluetooth widget
+--[[
 widgets.btwidget = watch(
     "bluetoothctl show",
     0.05,
@@ -127,7 +128,7 @@ widgets.btwidget:buttons(gears.table.join(
             end
         )
     end)
-))
+))]]
 
 -- Battery widget
 widgets.batwidget = wibox.widget.textbox()
@@ -199,6 +200,7 @@ vicious.register(
 )
 
 -- Volume widget
+--[[
 widgets.volwidget = wibox.widget.textbox()
 vicious.register(
     widgets.volwidget,
@@ -218,9 +220,10 @@ vicious.register(
     end,
     0.05,
     "Master"
-)
+)]]
 
 -- Brightness widget
+--[[
 widgets.brightwidget = watch(
     "brightnessctl -m",
     0.05,
@@ -237,7 +240,7 @@ widgets.brightwidget = watch(
         end
     end,
     wibox.widget.textbox()
-)
+)]]
 
 -- Clock widget
 widgets.clockwidget = wibox.widget.textclock(
@@ -250,6 +253,7 @@ widgets.clockwidget = wibox.widget.textclock(
 )
 
 -- Music widget
+--[[
 widgets.musicwidget = watch(
     "playerctl --player=spotify metadata --format '{{ status }}|{{ volume }}|{{ artist }} - {{ title }}'",
     0.05,
@@ -303,7 +307,7 @@ widgets.voicewidget = watch(
         widget:set_markup(string.format(" %s", voice_icon))
     end,
     wibox.widget.textbox()
-)
+)]]
 
 -- Tasklist widget
 function widgets.taskwidget(screen)
